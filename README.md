@@ -27,6 +27,11 @@ Only modules that need changes. Stable modules stay in old medusa until they nee
 
 ## Docs
 
-- [docs/SOTA-STACK.md](docs/SOTA-STACK.md) — Full SOTA stack, Biome config, Clean Architecture, monorepo structure
-- [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) — Phased migration plan
-- [docs/PRIMEVUE-MAPPING.md](docs/PRIMEVUE-MAPPING.md) — PrimeVue → shadcn-vue component mapping (with props/events)
+- [docs/README.md](docs/README.md) — Index of all docs
+- [docs/01-STACK.md](docs/01-STACK.md) — SOTA stack, Biome, Vite, Tailwind v4
+- [docs/02-ARCHITECTURE.md](docs/02-ARCHITECTURE.md) — Clean Architecture, monorepo, component architecture
+- [docs/03-MIGRATION.md](docs/03-MIGRATION.md) — Phased migration plan, risks, timeline
+- [docs/04-COMPONENTS.md](docs/04-COMPONENTS.md) — PrimeVue → shadcn-vue mapping (95 components)
+- [docs/05-OPERATIONS.md](docs/05-OPERATIONS.md) — Testing, benchmarks, onboarding, scope
+- [docs/06-DECISIONS.md](docs/06-DECISIONS.md) — 18 decisions (D1-D18)
+- [docs/07-TASKS.md](docs/07-TASKS.md) — 7 phases, 40+ tasks
