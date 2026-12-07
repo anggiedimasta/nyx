@@ -162,3 +162,204 @@ Keep PrimeVue for complex components (DataTable, Tree, Calendar, Editor) until a
 | High (keep PrimeVue or custom) | DataTable, Tree, Editor, DataView | ~4 |
 
 **Recommendation:** Migrate low-effort components first. Keep PrimeVue for high-effort components until a clear replacement exists. Don't migrate a component unless its module is being modernized.
+
+## Detailed prop & event mapping
+
+### Button
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `label` | children (slot) | Move to slot content |
+| `icon` | `<Icon />` child | Use Lucide icon component |
+| `severity` | `variant` | danger→destructive, success→default, info→secondary |
+| `size` | `size` | sm/md/lg (same) |
+| `loading` | `disabled` + spinner | Add `<Loader2 />` manually |
+| `disabled` | `disabled` | Same |
+| `outlined` | `variant="outline"` | |
+| `text` | `variant="ghost"` | |
+| `rounded` | `class="rounded-full"` | |
+| `@click` | `@click` | Same |
+| `type` | `type` | Same (button/submit/reset) |
+
+### Dialog
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `v-model:visible` | `v-model:open` | Different prop name |
+| `header` | `<DialogTitle>` | Compound component |
+| `modal` | default (always modal) | No prop needed |
+| `closable` | `<DialogClose>` | Show/hide close button |
+| `maximizable` | (custom) | Not built-in |
+| `position` | (custom CSS) | Use CSS positioning |
+| `@hide` | `@update:open` | Listen to open change |
+| `@show` | `@update:open` | Listen to open change |
+| `draggable` | (none) | Not supported |
+| `resizable` | (none) | Not supported |
+
+### Checkbox
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `v-model` | `v-model:checked` | Different prop name |
+| `binary` | (default) | No prop needed (always boolean) |
+| `value` | `value` | For array binding |
+| `disabled` | `disabled` | Same |
+| `indeterminate` | `indeterminate` | Same |
+| `@change` | `@update:checked` | Different event name |
+
+### Dropdown / Select
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `v-model` | `v-model` | Same |
+| `options` | `<SelectItem>` slots | Manual rendering |
+| `optionLabel` | slot content | Manual |
+| `optionValue` | `:value` on SelectItem | Manual |
+| `placeholder` | `<SelectValue placeholder="..." />` | |
+| `filter` | (none built-in) | Use Combobox for searchable |
+| `disabled` | `disabled` | Same |
+| `editable` | (none) | Not supported |
+| `showClear` | (custom) | Add clear button manually |
+| `@change` | `@update:modelValue` | Different event |
+
+### Tooltip
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `target` | `<TooltipTrigger>` | Wrap target element |
+| `content` | `<TooltipContent>` | Slot content |
+| `position` | `side` | top/bottom/left/right |
+| `showDelay` | (none) | Not built-in |
+| `hideDelay` | (none) | Not built-in |
+| `autoHide` | (none) | Not supported |
+| `disabled` | (none) | Conditionally render |
+| `v-tooltip` directive | compound component | Replace directive with component |
+
+### Accordion
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `header` (on AccordionTab) | `<AccordionTrigger>` | Move to trigger |
+| `:activeIndex` | `v-model` | Different prop |
+| `multiple` | `type="multiple"` | Prop value change |
+| `@tab-change` | `@update:modelValue` | Different event |
+| `@tab-close` | (none) | Not supported |
+| `lazy` | (none) | Not supported (render all) |
+
+### Sidebar / Sheet
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `v-model:visible` | `v-model:open` | Different prop name |
+| `position` | `side` | left/right/top/bottom |
+| `modal` | (default) | Always modal |
+| `dismissible` | (default) | Always dismissible |
+| `showCloseIcon` | (default) | Always shown |
+| `@hide` | `@update:open` | Different event |
+| `@show` | `@update:open` | Different event |
+| `fullScreen` | (custom CSS) | Use CSS |
+| `blockScroll` | (default) | Always blocks scroll |
+
+### Toast
+
+| PrimeVue | shadcn-vue (sonner) | Notes |
+|----------|---------------------|-------|
+| `$toast.add({severity, summary, detail, life})` | `toast.success(detail)` or `toast.error(detail)` | Simpler API |
+| `severity: 'success'` | `toast.success()` | Method name |
+| `severity: 'error'` | `toast.error()` | Method name |
+| `severity: 'warn'` | `toast.warning()` | Method name |
+| `severity: 'info'` | `toast.info()` | Method name |
+| `summary` | first arg | `toast(summary, { description: detail })` |
+| `detail` | `description` option | |
+| `life` | `duration` option | Milliseconds |
+| `position` | `<Toaster position="..." />` | Set on Toaster component |
+
+### Chip / Badge
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `label` | children (slot) | Move to slot |
+| `icon` | `<Icon />` child | Lucide icon |
+| `removable` | (custom) | Wrap in Button with X icon |
+| `@remove` | `@click` on close button | Manual |
+| `image` | `<img>` in slot | Manual |
+
+### Breadcrumb
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `:home` | manual `<BreadcrumbItem>` | Render home manually |
+| `:model` | manual `<BreadcrumbItem>` per item | Render items manually |
+| `separator` | `<BreadcrumbSeparator>` | Component |
+
+### ProgressBar
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `value` | `:model-value` | Different prop name |
+| `mode` | (none) | Always determinate |
+| `showValue` | (none) | Always shows value |
+| `unit` | (custom) | Append unit manually |
+
+### OverlayPanel
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `ref="op"` + `op.toggle(event)` | `<Popover>` compound | Declarative trigger |
+| `dismissable` | (default) | Always dismissible |
+| `showCloseIcon` | (default) | Always shown |
+| `@hide` | `@update:open` | Different event |
+| `@show` | `@update:open` | Different event |
+
+### Skeleton
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `width` | `class="w-[...]"` | Use Tailwind width |
+| `height` | `class="h-[...]"` | Use Tailwind height |
+| `shape` | `class="rounded-full"` | Use Tailwind |
+| `animation` | (none) | Always animated |
+
+### Calendar
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `v-model` | (date picker lib) | No native equivalent |
+| `dateFormat` | (date picker lib) | Library-specific |
+| `showIcon` | (custom) | Add icon manually |
+| `selectionMode` | (date picker lib) | Library-specific |
+| `minDate` / `maxDate` | (date picker lib) | Library-specific |
+
+### Dropdown → Select/Combobox
+
+| PrimeVue | shadcn-vue | Notes |
+|----------|------------|-------|
+| `options` | `<SelectItem>` slots | Manual rendering |
+| `optionLabel` | slot content | Manual |
+| `optionValue` | `:value` | Manual |
+| `filter` | (Combobox only) | Use Combobox for searchable |
+| `filterPlaceholder` | (Combobox only) | |
+| `editable` | (none) | Not supported |
+| `showClear` | (custom) | Add clear button |
+| `virtualScroller` | (none) | Not supported |
+| `@change` | `@update:modelValue` | Different event |
+
+### DataTable
+
+| PrimeVue | shadcn-vue (TanStack) | Notes |
+|----------|----------------------|-------|
+| `:value` | `:data` | Different prop name |
+| `:paginator` | manual | Build pagination UI |
+| `:rows` | manual | Set page size |
+| `sortable` | column def | `enableSorting: true` |
+| `removableSort` | column def | `enableSortingRemoval: true` |
+| `filter` | column def | `enableColumnFilter: true` |
+| `:selection` | `v-model:rowSelection` | Different prop |
+| `selectionMode` | column def | `enableRowSelection` |
+| `@row-click` | `@row-click` | Same |
+| `@page` | (manual) | Handle in pagination component |
+| `@sort` | (manual) | Handle in table component |
+| `lazy` | (manual) | Server-side pagination |
+| `scrollable` | (custom CSS) | Use CSS overflow |
+| `frozenColumns` | (none) | Not supported |
+| `exportFunction` | (manual) | Build export yourself |
