@@ -227,6 +227,104 @@ const isDelivered = computed(() => props.shipment.status === 'DELIVERED');
 </template>
 ```
 
+## Monorepo structure
+
+For better maintainability, organize as a monorepo with Bun workspaces:
+
+```
+medusa-v2/
+├── packages/
+│   ├── core/              # Pure TS: domain entities, Zod schemas, validators (no Vue deps)
+│   │   ├── src/
+│   │   │   ├── entities/  # Shipment, STT, Booking, etc.
+│   │   │   ├── validators/ # Zod schemas
+│   │   │   └── index.ts
+│   │   └── package.json
+│   ├── ui/                # Shared UI components (shadcn-vue + Tailwind)
+│   │   ├── src/
+│   │   │   ├── components/ # Button, Card, Input, etc.
+│   │   │   ├── composables/ # useToast, useDialog, etc.
+│   │   │   └── index.ts
+│   │   └── package.json
+│   ├── utils/             # Shared utilities
+│   │   ├── src/
+│   │   │   ├── date.ts    # date-fns wrappers
+│   │   │   ├── format.ts  # number/currency formatting
+│   │   │   └── index.ts
+│   │   └── package.json
+│   └── app/               # Main Vue application
+│       ├── src/
+│       │   ├── app/       # components, stores, router, views
+│       │   ├── data/      # API clients, mappers
+│       │   └── main.ts
+│       └── package.json
+├── package.json            # Workspace root
+├── biome.json              # Shared lint/format config
+├── tsconfig.json           # Shared TS config
+└── README.md
+```
+
+### Root package.json (workspaces)
+
+```json
+{
+  "name": "medusa-v2",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "bun run --filter @medusa/app dev",
+    "build": "bun run --filter @medusa/app build",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "bun run --filter '*' typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "typescript": "^5.7.0"
+  }
+}
+```
+
+### Package dependencies
+
+```
+app → ui, core, utils
+ui → (none, peer: vue, tailwindcss)
+core → (none, only zod)
+utils → (none)
+```
+
+### Benefits of monorepo
+
+1. **Shared core** — domain entities and validators used by both app and tests
+2. **Shared UI** — components imported by any package, not duplicated
+3. **Shared utils** — date formatting, number formatting, etc. in one place
+4. **Single lint/format config** — Biome at root applies to all packages
+5. **Single TS config** — shared base config, per-package overrides
+6. **Atomic commits** — change entity + UI + app in one PR
+7. **No publish step** — packages are local, linked via workspaces
+
+### What goes where
+
+| Concern | Package | Example |
+|---------|---------|---------|
+| Domain entities, Zod schemas | `core` | `Shipment`, `STT`, `Booking` |
+| Validation rules | `core` | `ShipmentSchema`, `BookingSchema` |
+| Reusable UI components | `ui` | `Button`, `Card`, `DataTable` |
+| Shared composables | `ui` | `useToast`, `useDialog`, `usePagination` |
+| Date/number formatting | `utils` | `formatDate`, `formatCurrency` |
+| API clients, mappers | `app/data` | `shipmentApi`, `shipmentMapper` |
+| Pinia stores | `app/stores` | `useShipmentStore` |
+| Views, routes | `app` | `ShipmentListView`, `router` |
+
+### Migration from old medusa
+
+1. Start with `core` package — extract domain entities and Zod schemas from old `src/domain/entities/`
+2. Then `utils` — extract formatting helpers
+3. Then `ui` — create shadcn-vue components as needed (not all at once)
+4. Finally `app` — migrate views one module at a time, importing from core/ui/utils
+
 ## Migration strategy
 
 1. **Don't rewrite.** Keep existing code working. Add new modules in SOTA style.
