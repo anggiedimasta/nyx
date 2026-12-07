@@ -1,20 +1,17 @@
-# Medusa Migration Plan
+# Medusa v2 — SOTA Vue Migration
 
-Migration plan for rewriting Medusa (Vue CLI + Vuex + Webpack, 4,692 files) to SOTA Vue (Vite + Pinia + Composition API).
+Migration plan and SOTA stack reference for rewriting Medusa (Vue CLI + Vuex + Webpack) to SOTA Vue (Vite + Pinia + Composition API + Biome).
 
-## Status: Plan only (no code)
+## Status: Docs only (no code)
 
-## Key principle
+## Philosophy
 
-Don't rewrite what works. Only modernize modules that need changes. Leave stable code alone.
-
-## Phases
-
-1. **Vite migration** (2-3 weeks) — build tooling only, no code changes
-2. **Pinia migration** (3-4 weeks) — state management, one store at a time
-3. **Architecture simplification** (ongoing) — per-module, only when touched
-4. **UI modernization** (ongoing) — per-component, only when redesigned
+- **Keep Clean Architecture.** Domain/data/app layers stay. Only modernize implementation details.
+- **Don't rewrite what works.** Incremental migration, not big-bang.
+- **Biome over ESLint+Prettier.** Single tool, 10x faster, zero config conflicts.
+- **Vite first.** Highest ROI, zero code changes needed.
 
 ## Docs
 
-- [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) — full migration plan
+- [docs/SOTA-STACK.md](docs/SOTA-STACK.md) — Full SOTA stack, Biome config, Clean Architecture patterns, migration strategy
+- [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) — Phased migration plan (6-12 months)
