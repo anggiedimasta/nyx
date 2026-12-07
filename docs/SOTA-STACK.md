@@ -394,3 +394,26 @@ If migration fails midway:
 | Production build | ~3min | < 1min |
 | Test run | ~2min | < 30s |
 | Bundle size | ~2MB | < 1.5MB (tree-shaking) |
+
+### Deployment strategy
+
+1. **Blue-green deployment** — run old and new versions side by side
+2. **Feature flag gating** — use existing flags to control which version serves which users
+3. **Gradual rollout** — 5% → 25% → 50% → 100% traffic to new version
+4. **Rollback** — switch traffic back to old version if issues detected
+5. **Monitoring** — error rate, latency, user complaints during rollout
+
+### Team onboarding
+
+1. **README** — setup instructions (bun install, bun dev, bun test)
+2. **Architecture doc** — Clean Architecture layers, what goes where
+3. **Code examples** — 3-5 examples of common patterns (component, store, API call)
+4. **Lint rules** — Biome config with explanations
+5. **PR template** — checklist for new code (standards, tests, types)
+
+### What's still NOT covered (out of scope for docs)
+
+- Actual code migration (that's implementation, not planning)
+- Performance profiling (needs real data from production)
+- User acceptance testing (needs real users)
+- Infrastructure changes (Kubernetes, CDN, etc.)
