@@ -363,3 +363,82 @@ Keep PrimeVue for complex components (DataTable, Tree, Calendar, Editor) until a
 | `scrollable` | (custom CSS) | Use CSS overflow |
 | `frozenColumns` | (none) | Not supported |
 | `exportFunction` | (manual) | Build export yourself |
+
+## Full component inventory (medusa custom + PrimeVue)
+
+Medusa has its own component library (Lp*, *V suffix = newer version). These are NOT PrimeVue but need mapping too.
+
+### Core UI primitives (used 100+ times)
+
+| Component | Usage | Maps to | Notes |
+|-----------|-------|---------|-------|
+| DataWrapper | 2,506 | (layout wrapper) | Custom container, keep as-is or replace with standard div |
+| LpButton | 708 | shadcn Button | Medusa's own button, already custom |
+| Skeleton | 688 | shadcn Skeleton | Direct mapping |
+| Icons | 664 | Lucide icons | Replace with Lucide |
+| Modal | 389 | shadcn Dialog | Medusa's modal wrapper |
+| Title | 355 | (typography) | Custom title component, use h1/h2 + Tailwind |
+| LpInput | 325 | shadcn Input | Medusa's own input |
+| TableV | 272 | TanStack Table | Newer table version, migrate to TanStack |
+| SelectSearch | 247 | shadcn Combobox | Searchable select |
+| Card | 238 | shadcn Card | Direct mapping |
+| Select | 215 | shadcn Select | Direct mapping |
+| ErrorMessage | 201 | (form error) | Custom, use shadcn FormMessage |
+| CustomDropdown | 184 | shadcn DropdownMenu | Medusa's dropdown |
+| Checkbox | 179 | shadcn Checkbox | Direct mapping |
+| EmptyState | 171 | (custom) | Keep as-is, just restyle |
+| OverlayPanel | 169 | shadcn Popover | Direct mapping |
+| DetailLayout | 141 | (layout) | Keep as-is, restyle |
+| Search | 136 | (input + icon) | Use shadcn Input + Lucide Search |
+| Dialog | 112 | shadcn Dialog | Direct mapping |
+| Chips | 86 | shadcn Badge/Tag | Direct mapping |
+| Header | 84 | (layout) | Keep as-is |
+| Tooltip | 83 | shadcn Tooltip | Direct mapping |
+| MultipleSelectSearch | 74 | shadcn Combobox (multi) | Multi-select combobox |
+| ModalV | 72 | shadcn Dialog | Newer modal version |
+| Function | 61 | (utility) | Not a UI component |
+| DatePicker | 53 | (date picker lib) | Use vue-datepicker or similar |
+| Breadcrumb | 51 | shadcn Breadcrumb | Direct mapping |
+| Pagination | 48 | shadcn Pagination | Direct mapping |
+| RadioButton | 46 | shadcn RadioGroup | Direct mapping |
+| PageDetailLazyLoad | 43 | (utility) | Keep as-is |
+| DetailStatusSection | 43 | (custom) | Keep as-is |
+| TooltipV | 39 | shadcn Tooltip | Newer tooltip version |
+| SelectSearchV | 39 | shadcn Combobox | Newer select search version |
+| Toggle | 38 | shadcn Switch | Direct mapping |
+| PaginationV | 32 | shadcn Pagination | Newer pagination version |
+| TimeRangePicker | 31 | (date picker lib) | Keep or replace |
+| ChipsV | 31 | shadcn Badge | Newer chips version |
+| CheckboxV | 30 | shadcn Checkbox | Newer checkbox version |
+| UploadImageTiny | 29 | (custom) | Keep as-is |
+| Notification | 29 | shadcn Toast (sonner) | Direct mapping |
+| Datepicker | 29 | (date picker lib) | Keep or replace |
+| Accordion | 29 | shadcn Accordion | Direct mapping |
+| Tabs | 28 | shadcn Tabs | Direct mapping |
+| DatePickerV | 27 | (date picker lib) | Newer date picker |
+| AdvancedFilter | 27 | (custom) | Keep as-is |
+| ToggleV | 18 | shadcn Switch | Newer toggle version |
+| EmptyList | 18 | (custom) | Keep as-is |
+| Pill | 13 | shadcn Badge | Direct mapping |
+| PillOverlay | 12 | shadcn Popover | Direct mapping |
+| Footer | 12 | (layout) | Keep as-is |
+| ProgressBar | 11 | shadcn Progress | Direct mapping |
+| Tabs | 28 | shadcn Tabs | Direct mapping |
+
+### The "V" suffix pattern
+
+Medusa has many components with a "V" suffix (ModalV, SelectSearchV, TooltipV, etc.). These are **newer versions** of the same component. This is a migration opportunity:
+
+1. **V-suffix components** are already the "new" version — migrate these first
+2. **Non-V components** are the "old" version — migrate when the module is touched
+3. **Don't migrate both** — pick one (prefer V) and delete the other
+
+This alone could reduce the component count by 30-40%.
+
+### Total component count
+
+- 95 components used 10+ times
+- 1,495 unique component tags total (includes HTML elements like div, span, template)
+- ~80 actual UI components (excluding layout/utility components)
+- ~20 PrimeVue components
+- ~60 medusa custom components (Lp*, *V, etc.)
