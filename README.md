@@ -1,17 +1,32 @@
-# Medusa v2 — SOTA Vue Migration
+# Medusa v2 — Experimental SOTA Migration
 
-Migration plan and SOTA stack reference for rewriting Medusa (Vue CLI + Vuex + Webpack) to SOTA Vue (Vite + Pinia + Composition API + Biome).
+A clean-break experimental rewrite of Medusa (Vue CLI + Vuex + Webpack, 4,692 files) to SOTA Vue (Vite + Pinia + Composition API).
 
-## Status: Docs only (no code)
+**Legacy medusa repo is untouched.** This is a separate experimental repo.
 
-## Philosophy
+## Status: Docs only (no code yet)
 
-- **Keep Clean Architecture.** Domain/data/app layers stay. Only modernize implementation details.
-- **Don't rewrite what works.** Incremental migration, not big-bang.
-- **Biome over ESLint+Prettier.** Single tool, 10x faster, zero config conflicts.
-- **Vite first.** Highest ROI, zero code changes needed.
+## Strategy: Clean break, not incremental migration
+
+1. Create fresh repo with SOTA stack
+2. Migrate one module at a time from old medusa → medusa-v2
+3. Old medusa keeps running in production
+4. Switch traffic when medusa-v2 is complete
+
+## Why clean break?
+
+- No "V suffix" confusion (old Modal vs ModalV)
+- No coexistence complexity (Vuex + Pinia in same codebase)
+- Clean git history (no migration commits mixed with features)
+- SOTA patterns from day one (no legacy constraints)
+- Old medusa stays as-is (zero risk to production)
+
+## What gets migrated
+
+Only modules that need changes. Stable modules stay in old medusa until they need updates.
 
 ## Docs
 
-- [docs/SOTA-STACK.md](docs/SOTA-STACK.md) — Full SOTA stack, Biome config, Clean Architecture patterns, migration strategy
-- [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) — Phased migration plan (6-12 months)
+- [docs/SOTA-STACK.md](docs/SOTA-STACK.md) — Full SOTA stack, Biome config, Clean Architecture, monorepo structure
+- [docs/MIGRATION-PLAN.md](docs/MIGRATION-PLAN.md) — Phased migration plan
+- [docs/PRIMEVUE-MAPPING.md](docs/PRIMEVUE-MAPPING.md) — PrimeVue → shadcn-vue component mapping (with props/events)
