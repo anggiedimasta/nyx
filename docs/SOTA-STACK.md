@@ -342,3 +342,55 @@ utils → (none)
 - Webpack config for legacy builds (keep as fallback)
 EOF
 echo "created"
+## Missing pieces for a real migration
+
+### Feature flag strategy (70+ flags)
+
+Medusa uses Unleash/Rox for feature flags. During migration:
+
+1. **Keep the existing flag system working** — don't migrate flags, migrate the code that reads them
+2. **New code uses the same flag checks** — `if (isFlagEnabled('flag-booking-v4'))` works the same in Vite
+3. **Gradual migration** — flags that control migrated modules can be removed once migration is complete
+4. **No new flags in old format** — new features use a simpler flag system (env vars or a lightweight config)
+
+### Testing strategy (500+ tests)
+
+1. **Vitest is Jest-compatible** — most tests will run with minimal changes
+2. **Run both test suites in parallel** during migration (Jest for old, Vitest for new)
+3. **Migrate tests alongside code** — when a module migrates, its tests migrate too
+4. **Don't rewrite tests** — only update imports and config, not test logic
+5. **Coverage threshold** — maintain 80%+ coverage during migration (don't let it drop)
+
+### Rollback plan
+
+If migration fails midway:
+
+1. **Vite migration (Phase 1):** Keep webpack config alongside Vite. Switch back by changing package.json scripts.
+2. **Pinia migration (Phase 2):** Keep Vuex stores until Pinia migration is verified per store. Stores can coexist.
+3. **Architecture migration (Phase 3):** Old modules keep their structure. Only new modules use new structure.
+4. **Full rollback:** `git revert` the migration commit. Old code still works.
+
+### CI/CD changes
+
+1. **Build:** `npm run build` → `vite build` (same output, different tool)
+2. **Test:** `jest` → `vitest run` (same tests, faster)
+3. **Lint:** `eslint` → `biome check` (faster, stricter)
+4. **Format:** `prettier` → `biome format` (single tool)
+5. **Type check:** `tsc --noEmit` (same, just faster with Vite)
+
+### i18n migration
+
+- vue-i18n 8 → 9: Composition API support, better TS
+- Locale files: JSON → same format, no changes needed
+- Translation keys: same, no changes needed
+- Only the setup code changes (createI18n vs new VueI18n)
+
+### Performance benchmarks (before/after)
+
+| Metric | Before (webpack) | Target (Vite) |
+|--------|-----------------|---------------|
+| Dev build | ~30s | < 5s |
+| HMR | ~2s | < 100ms |
+| Production build | ~3min | < 1min |
+| Test run | ~2min | < 30s |
+| Bundle size | ~2MB | < 1.5MB (tree-shaking) |
